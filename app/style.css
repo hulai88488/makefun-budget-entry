@@ -1,0 +1,130 @@
+/* Nest — household budget. Warm paper, deep green, one accent. Desktop first,
+   then a phone layout under 720 px. No web fonts, no images, no network. */
+
+:root {
+  --paper: #faf7f1;
+  --card: #ffffff;
+  --ink: #1e2a24;
+  --muted: #6b7a72;
+  --line: #e4ddd0;
+  --green: #2f7d4f;
+  --green-soft: #e3f0e7;
+  --amber: #b7791f;
+  --amber-soft: #fbf0d9;
+  --red: #b3382e;
+  --red-soft: #fbe7e4;
+  --blue: #4f6df5;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+a { color: var(--green); }
+
+h1 { font-size: 28px; line-height: 1.2; margin: 4px 0 6px; }
+h2 { font-size: 19px; margin: 0 0 10px; }
+h3 { font-size: 16px; margin: 0 0 8px; }
+p { margin: 0 0 10px; }
+.lede { color: var(--muted); font-size: 17px; }
+
+/* Top bar */
+.topbar { background: var(--ink); color: #fff; position: sticky; top: 0; z-index: 10; }
+.topbar-inner { display: flex; align-items: center; gap: 28px; min-height: 56px; flex-wrap: wrap; }
+.brand { color: #fff; text-decoration: none; font-weight: 800; font-size: 22px; letter-spacing: 0.2px; }
+.brand span { font-weight: 400; font-size: 13px; color: #b9c4bd; margin-left: 6px; }
+.nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.nav a { color: #d7ded9; text-decoration: none; padding: 8px 12px; border-radius: 8px; font-size: 15px; }
+.nav a:hover { background: rgba(255,255,255,0.1); color: #fff; }
+.nav a.active { background: var(--green); color: #fff; }
+
+main { padding: 26px 0 10px; min-height: 60vh; }
+
+.footer { border-top: 1px solid var(--line); margin-top: 36px; padding: 18px 0 28px; color: var(--muted); font-size: 14px; }
+
+/* Cards and grids */
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 18px; }
+.grid { display: grid; gap: 16px; }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.stat .label { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; }
+.stat .value { font-size: 30px; font-weight: 800; margin: 4px 0 2px; }
+.stat .sub { color: var(--muted); font-size: 14px; }
+.stat.good .value { color: var(--green); }
+.stat.warn .value { color: var(--amber); }
+.stat.bad .value { color: var(--red); }
+.pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+.pill.good { background: var(--green-soft); color: var(--green); }
+.pill.warn { background: var(--amber-soft); color: var(--amber); }
+.pill.bad { background: var(--red-soft); color: var(--red); }
+
+/* Budget bars */
+.bar-row { display: grid; grid-template-columns: 150px 1fr 110px 90px; gap: 12px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.bar-row:last-child { border-bottom: 0; }
+.bar { height: 12px; background: #eee8db; border-radius: 999px; overflow: hidden; }
+.bar > i { display: block; height: 100%; border-radius: 999px; }
+.bar-row .num { text-align: right; font-variant-numeric: tabular-nums; }
+.bar-row .pct { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bar-row.over .pct { color: var(--red); font-weight: 700; }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th { text-align: left; color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; padding: 8px 8px 8px 0; border-bottom: 2px solid var(--line); }
+td { padding: 9px 8px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+td .cat { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; }
+.cat-label { font-size: 13px; color: var(--muted); }
+
+/* Forms */
+form.add { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr auto; gap: 10px; align-items: end; }
+label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+input, select { width: 100%; padding: 9px 10px; border: 1px solid #cfc6b4; border-radius: 9px; font: inherit; background: #fff; }
+button { font: inherit; cursor: pointer; border: 0; border-radius: 9px; padding: 10px 16px; background: var(--green); color: #fff; font-weight: 700; }
+button:hover { background: #256b43; }
+button.ghost { background: #fff; color: var(--ink); border: 1px solid #cfc6b4; font-weight: 600; }
+button.ghost:hover { background: #f2ede3; }
+button.danger { background: none; color: var(--red); padding: 4px 8px; font-weight: 600; }
+button.small { padding: 7px 12px; font-size: 14px; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.filters button { padding: 7px 13px; font-size: 14px; }
+.filters button.on { background: var(--ink); }
+
+/* Goals */
+.goal { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.goal:last-child { border-bottom: 0; }
+.goal .bar { grid-column: 1 / -1; }
+.goal .saved { font-weight: 800; font-size: 18px; }
+.goal .note { color: var(--muted); font-size: 14px; grid-column: 1 / -1; }
+.add-money { display: flex; gap: 8px; align-items: center; }
+.add-money input { width: 110px; }
+
+/* Calculator */
+.calc-result { background: var(--green-soft); border-radius: 12px; padding: 16px 18px; margin-top: 14px; }
+.split { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 10px; }
+.split .cell { background: #fff; border-radius: 10px; padding: 12px; }
+.split .cell b { display: block; font-size: 22px; margin-top: 2px; }
+.split .cell span { color: var(--muted); font-size: 13px; }
+.note { background: var(--amber-soft); border-radius: 10px; padding: 12px 14px; font-size: 14px; }
+.muted { color: var(--muted); font-size: 14px; }
+
+@media (max-width: 720px) {
+  h1 { font-size: 23px; }
+  .grid-3, .grid-2 { grid-template-columns: 1fr; }
+  .bar-row { grid-template-columns: 110px 1fr 70px; }
+  .bar-row .pct { display: none; }
+  form.add { grid-template-columns: 1fr 1fr; }
+  .topbar-inner { gap: 8px; padding-top: 8px; padding-bottom: 8px; }
+  .nav a { padding: 7px 9px; font-size: 14px; }
+  .stat .value { font-size: 26px; }
+  .split { grid-template-columns: 1fr; }
+  table { font-size: 14px; }
+}
